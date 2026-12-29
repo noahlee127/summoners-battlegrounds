@@ -1,0 +1,10 @@
+# Netlify serves this folder exactly as it is; nothing to build.
+# "publish" is relative to the base directory, which is already this folder.
+[build]
+  publish = "."
+
+# config.js holds the Firebase web key, which is public by design (the database
+# rules protect the data). Without this, secret scanning fails the build on it.
+# Never put a real secret in config.js: this file is no longer scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_PATHS = "config.js,site/config.js"
