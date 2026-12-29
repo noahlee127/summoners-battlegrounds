@@ -1,0 +1,3 @@
+# Netlify serves the "site" folder exactly as it is; nothing to build.
+[build]
+  publish = "site"

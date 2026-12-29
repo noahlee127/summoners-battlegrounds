@@ -1,0 +1,56 @@
+{
+  "rules": {
+    "players": {
+      ".read": "auth != null",
+      ".indexOn": ["r"],
+      "$u": {
+        ".write": "auth != null && auth.uid === $u",
+        ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length < 60000"
+      }
+    },
+    "lobbies": {
+      ".read": "auth != null",
+      ".indexOn": ["live"],
+      "$u": {
+        ".write": "auth != null && auth.uid === $u",
+        ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length < 120000"
+      }
+    },
+    "tours": {
+      ".read": "auth != null",
+      ".indexOn": ["live"],
+      "$u": {
+        ".write": "auth != null && auth.uid === $u",
+        ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length < 60000"
+      }
+    },
+    "records": {
+      "$u": {
+        ".read": "auth != null",
+        "m": {
+          "$m": {
+            ".write": "auth != null && auth.uid === $u",
+            ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length < 120000"
+          }
+        }
+      }
+    },
+    "room": {
+      "here": {
+        ".read": "auth != null",
+        "$c": {
+          ".write": "auth != null && (!data.exists() || data.child('by').val() === auth.uid) && (!newData.exists() || newData.child('by').val() === auth.uid)",
+          ".validate": "newData.child('p').isString() && newData.child('p').val().length < 5000"
+        }
+      },
+      "bus": {
+        ".read": "auth != null",
+        ".indexOn": ["t"],
+        "$m": {
+          ".write": "auth != null && ((!data.exists() && newData.child('by').val() === auth.uid) || (!newData.exists() && (data.child('by').val() === auth.uid || data.child('t').val() < now - 60000)))",
+          ".validate": "newData.child('d').isString() && newData.child('d').val().length < 5000 && newData.child('t').val() === now"
+        }
+      }
+    }
+  }
+}
